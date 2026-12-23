@@ -55,25 +55,3 @@ $('#copy').onclick = async e => {
   }
   setTimeout(() => button.textContent = 'Copy BibTeX', 2200);
 };
-
-const lighting = $('.lighting video');
-const lightButtons = [...document.querySelectorAll('.light-tabs button')];
-lightButtons.forEach((button, index) => {
-  button.onclick = () => {
-    lightButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    lighting.style.setProperty('--light-position', index * 50 + '%');
-  };
-});
-
-const simulationTasks = [...document.querySelectorAll('.sim-tasks button')];
-for (const button of simulationTasks) {
-  button.onclick = () => {
-    if (button.getAttribute('aria-pressed') !== 'true') {
-      for (const item of simulationTasks) item.setAttribute('aria-pressed', String(item === button));
-      lighting.poster = button.querySelector('img').src;
-      lighting.src = button.dataset.clip;
-      lighting.setAttribute('aria-label', button.textContent.trim());
-    }
-    lighting.play().catch(() => lighting.focus());
-  };
-}

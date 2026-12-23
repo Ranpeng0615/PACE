@@ -156,37 +156,3 @@ video{display:block;width:100%;background:#101e1c;aspect-ratio:16/9}
  #demo h3{margin:26px 0 12px}
  .trials video{border-radius:9px}
 }
-.lighting{margin-top:28px}
-.light-labels,.light-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;margin-bottom:12px;font-weight:600}
-.light-labels span{display:flex;align-items:center;gap:9px;justify-content:center}
-.light-labels span:before{content:"";width:10px;height:10px;border-radius:50%;background:#87978d}
-.light-labels span:nth-child(2):before{background:#e39c43}
-.light-labels span:nth-child(3):before{background:#6089c6}
-.light-tabs{display:none}
-.lighting video{aspect-ratio:3;object-fit:cover;border-radius:13px}
-
-@media(max-width:700px){
- .light-labels{display:none}
- .light-tabs{display:grid;background:#e7eee9;padding:4px;border-radius:12px;font-size:clamp(12px,3.3vw,15px);line-height:1.25}
- .light-tabs button{padding:9px 3px;border-radius:9px;font-weight:500}
- .light-tabs button[aria-pressed=true]{background:var(--green);color:white}
- .lighting video{aspect-ratio:1;object-position:var(--light-position,0%) center}
-
-}
-
-.sim-tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 0}
-.sim-tasks button{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:7px 12px 7px 7px;border:1px solid var(--line);border-radius:13px;line-height:1.3;text-align:left;font-size:15px;font-weight:600}
-.sim-tasks button:hover{background:#eff4f1}
-.sim-tasks button[aria-pressed=true]{background:var(--mist);color:#005746;border-color:var(--green)}
-.sim-tasks img{display:block;flex:none;width:58px;height:58px;object-fit:cover;object-position:left;border-radius:8px}
-.sim-tasks button:nth-child(2) img{object-position:center}
-.sim-tasks button:nth-child(3) img{object-position:right}
-@media(max-width:970px){
- .sim-tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:560px){
- .sim-tasks{gap:7px;margin-top:18px}
- .sim-tasks button{gap:8px;padding:5px 6px 5px 5px;font-size:13px}
- .sim-tasks img{width:44px;height:48px}
- .lighting{margin-top:18px}
-}
