@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf8">
+  <meta name="description" content="PACE learns how a vision–language–action policy can use visual feedback from its own execution to improve its next action.">
+  <title>PACE · From Foresight to Feedback</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7q0-2 1.8-1l12 7.25q1.8 1.05 0 2.1l-12 7.25Q6 21.3 6 19.3Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<header>
+  <div class="wrap mast">
+    <a class="logo" href="#top"><img src="mark.svg" alt="" width="43" height="38">PACE</a>
+    <nav aria-label="Page sections"><a href="#method">Method</a><a href="#demo">Robot</a><a href="#simulation">Simulation</a><a href="#results">Results</a></nav>
+    <div class="resources"><a class="paper" href="PACE.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Paper</a><button class="watch"><svg><use href="#play"/></svg>Watch video<span>2:50</span></button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>From Foresight to <em>Feedback</em><span class="sr">: Prediction–Action Coupling for Execution-Time Adaptation</span></h1>
+    <p class="subtitle" aria-hidden="true">Prediction–Action Coupling for Execution-Time Adaptation</p>
+    <div class="authors"><span>Ranpeng Qiu<sup>2</sup></span><span>Zihao Li<sup>1,2</sup></span><span>Guoqiang Ren<sup>2</sup></span><span>Weiming Zhi<sup>1,*</sup></span></div>
+    <div class="org"><span><sup>1</sup>The University of Sydney</span><span><sup>2</sup>Zeno AI</span><span><sup>*</sup><a href="mailto:weiming.zhi@sydney.edu.au">Corresponding author</a></span></div>
+  </div>
+  <section id="overview" aria-label="Project video">
+    <video id="film" controls controlslist="noplaybackrate" playsinline preload="metadata" aria-label="PACE project video, 2 minutes 50 seconds" src="media/pace-overview.mp4"></video>
+    <button class="cover" aria-label="Play the full PACE video, 2 minutes 50 seconds">
+      <img src="media/clothes-nominal.jpg" alt=""><img src="media/litter-ood.jpg" alt="">
+      <span class="disc"><svg><use href="#play"/></svg></span>
+      <span class="film-label">Project video</span><span class="length">02:50</span>
+    </button>
+  </section>
+  <section id="method" class="chapter">
+    <div class="explain">
+      <div><small>Method</small><h2>Learning from the gap between prediction and execution</h2></div>
+      <div><p>A robot can still know how to put clothes away when the room changes. Yet what it sees after reaching for a garment may differ from what it expected. PACE uses that difference to adjust the next movement.</p>
+      <p>During training, the policy learns to predict visual changes alongside a short sequence of actions. It learns which changes matter for each action, then uses demonstrations to learn how an update affects the next action.</p>
+      <p>During execution, only a small part of the predictor changes. If the scene changes abruptly, PACE can discard the remaining actions and plan again from the latest observation. It needs no expert corrections, rewards or success labels at deployment.</p></div>
+    </div>
+    <figure><a class="zoom" href="media/method.png"><img src="media/method.png" loading="lazy" alt="PACE architecture showing the joint action and transition predictor, adaptation from execution feedback and action validation."><svg><use href="#expand"/></svg></a>
+      <figcaption>PACE uses the same visual feedback to update the predictor and check whether the remaining actions still fit the scene.</figcaption></figure>
+  </section>
+  <section class="chapter" id="demo">
+    <small>Physical robot</small>
+    <h2>Two tasks in changing surroundings</h2>
+    <p class="lead">Each pair shows PACE performing the same task in the original scene and with extra objects and different lighting. Each video shows one trial.</p>
+    <h3>Put away old clothes</h3>
+    <div class="trials">
+        <figure>
+          <video controls controlslist="noplaybackrate" preload="none" playsinline muted loop src="media/clothes-nominal.mp4" poster="media/clothes-nominal.jpg" aria-label="Put away old clothes in the original setting"></video>
+          <figcaption>Nominal <span>17 of 20 trials succeeded</span></figcaption>
+        </figure>
+        <figure>
+          <video controls controlslist="noplaybackrate" preload="none" playsinline muted loop src="media/clothes-ood.mp4" poster="media/clothes-ood.jpg" aria-label="Put away old clothes with extra clutter and different lighting"></video>
+          <figcaption>Distribution shift <span>15 of 20 trials succeeded</span></figcaption>
+        </figure>
+    </div>
+    <h3>Scoop cat litter</h3>
+    <div class="trials">
+        <figure>
+          <video controls controlslist="noplaybackrate" preload="none" playsinline muted loop src="media/litter-nominal.mp4" poster="media/litter-nominal.jpg" aria-label="Scoop cat litter in the original setting"></video>
+          <figcaption>Nominal <span>16 of 20 trials succeeded</span></figcaption>
+        </figure>
+        <figure>
+          <video controls controlslist="noplaybackrate" preload="none" playsinline muted loop src="media/litter-ood.mp4" poster="media/litter-ood.jpg" aria-label="Scoop cat litter with extra clutter and different lighting"></video>
+          <figcaption>Distribution shift <span>15 of 20 trials succeeded</span></figcaption>
+        </figure>
+    </div>
+  </section>
+  <section id="simulation" class="chapter">
+    <small>Simulation · LIBERO-PRO replays</small>
+    <h2>Manipulation under changing light</h2>
+    <div class="sim-tasks" role="group" aria-label="Simulation task">
+      <button aria-pressed="true" data-clip="media/lighting-drawer.mp4"><img src="media/lighting-drawer.jpg" alt="">Open the middle drawer</button>
+      <button aria-pressed="false" data-clip="media/lighting-ketchup.mp4"><img src="media/lighting-ketchup.jpg" alt="">Put ketchup in the basket</button>
+      <button aria-pressed="false" data-clip="media/lighting-bottle.mp4"><img src="media/lighting-bottle.jpg" alt="">Set the bottle on the cabinet</button>
+      <button aria-pressed="false" data-clip="media/lighting.mp4"><img src="media/lighting.jpg" alt="">Move the moka pot to the stove</button>
+    </div>
+    <figure class="lighting">
+      <div class="light-labels" aria-hidden="true"><span>Original lighting</span><span>Warm side light</span><span>Cool low light</span></div>
+      <div class="light-tabs" role="group" aria-label="Lighting condition">
+        <button aria-pressed="true">Original</button><button aria-pressed="false">Warm side light</button><button aria-pressed="false">Cool low light</button>
+      </div>
+      <video controls controlslist="noplaybackrate" muted playsinline loop preload="metadata" poster="media/lighting-drawer.jpg" src="media/lighting-drawer.mp4" aria-label="Open the middle drawer"></video>
+    </figure>
+  </section>
+  <section id="results" class="chapter">
+    <small>Results</small>
+    <h2>Performance under distribution shifts</h2>
+    <div class="result-grid">
+      <div><h3>Physical robot</h3>
+      <p>Each method uses the same 100 training trajectories. We run 20 trials per task and condition. Both the lighting and the objects around the target change in the out-of-distribution (OOD) setting.</p></div>
+      <div><table><caption class="sr">Success rates for the physical robot</caption>
+        <thead><tr><th rowspan="2">Policy</th><th colspan="2">Old clothes</th><th colspan="2">Cat litter</th></tr>
+        <tr><th>Nominal</th><th>OOD</th><th>Nominal</th><th>OOD</th></tr></thead>
+        <tbody><tr><th>ACT</th><td>45%</td><td>10%</td><td>40%</td><td>15%</td></tr>
+        <tr><th>π<sub>0.5</sub></th><td>60%</td><td>35%</td><td>55%</td><td>45%</td></tr>
+        <tr class="best"><th>PACE</th><td>85%</td><td>75%</td><td>80%</td><td>75%</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="result-grid">
+      <div><h3>Simulation</h3><p>LIBERO-Plus tests seven types of perturbations. PACE succeeds in 96.9% of the lighting trials and averages 87.4% across all seven categories. On RoboTwin 2.0, we train on clean demonstrations and report average success across 20 tasks in both clean and randomized scenes.</p></div>
+      <div class="bars" aria-label="PACE success rates">
+        <div style="--v:98.7%"><span>LIBERO</span><b>98.7%</b></div>
+        <div style="--v:87.4%"><span>LIBERO-Plus</span><b>87.4%</b></div>
+        <div style="--v:87.1%"><span>RoboTwin · Clean</span><b>87.1%</b></div>
+        <div style="--v:48.5%"><span>RoboTwin · Random</span><b>48.5%</b></div>
+      </div>
+    </div>
+    <div class="result-grid">
+      <div><h3>What changes after adaptation?</h3>
+        <p>With the same policy and update budget, learning the update objective improves LIBERO-Plus success by 1.2 percentage points over standard test-time training.</p></div>
+      <table><caption class="sr">Effect of the update objective on success rates</caption>
+        <thead><tr><th>Update rule</th><th>LIBERO</th><th>LIBERO-Plus</th></tr></thead>
+        <tbody>
+          <tr><th>No online update</th><td>98.2%</td><td>86.0%</td></tr>
+          <tr><th>Standard test-time training</th><td>98.2%</td><td>86.2%</td></tr>
+          <tr class="best"><th>PACE</th><td>98.7%</td><td>87.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="citation" class="chapter">
+    <div class="cite-head"><h2>Citation</h2><button id="copy">Copy BibTeX</button></div>
+    <pre><code>@unpublished{qiuPACE,
+  title  = {From Foresight to Feedback: Prediction--Action Coupling for Execution-Time Adaptation},
+  author = {Qiu, Ranpeng and Li, Zihao and Ren, Guoqiang and Zhi, Weiming},
+  note   = {Manuscript}
+}</code></pre>
+  </section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img src="mark.svg" alt="" width="34" height="30">PACE</a><a href="#top">Back to top <svg><use href="#arr"/></svg></a></footer>
+<dialog id="viewer" aria-label="Media viewer"><div class="modal-head"><span></span><button aria-label="Close viewer"><svg><use href="#close"/></svg></button></div><div class="content"></div></dialog>
+</body>
+</html>
